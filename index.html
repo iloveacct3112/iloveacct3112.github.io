@@ -2,563 +2,324 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chan Tsz Ying | Personal Portfolio</title>
 
-<meta name="description" content="Portfolio of Chan Tsz Ying, BBA Accounting and Finance student at The University of Hong Kong.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<title>Chan Tsz Ying | Personal Portfolio</title>
+        html {
+            scroll-behavior: smooth;
+        }
 
-<style>
-:root {
-  --bg: #ffffff;
-  --panel: #f6f8fa;
-  --text: #1f2937;
-  --muted: #64748b;
-  --line: #e2e8f0;
-  --accent: #234f78;
-  --accent-light: #e8f0f8;
-}
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: #f7f8fa;
+        }
 
-* {
-  box-sizing: border-box;
-}
+        header {
+            background: #263746;
+            color: white;
+            padding: 55px 20px;
+            text-align: center;
+        }
 
-html {
-  scroll-behavior: smooth;
-}
+        header h1 {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+        }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.7;
-}
+        header p {
+            color: #dce4eb;
+            font-size: 1.05rem;
+        }
 
-a {
-  color: var(--accent);
-  text-decoration: none;
-}
+        nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
 
-a:hover {
-  text-decoration: underline;
-}
+        nav a {
+            color: #263746;
+            text-decoration: none;
+            margin: 0 16px;
+            font-weight: 600;
+        }
 
-/* Navigation */
+        nav a:hover {
+            color: #668ba5;
+        }
 
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: white;
-  border-bottom: 1px solid var(--line);
-}
+        main {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
 
-.nav-container {
-  max-width: 1250px;
-  margin: auto;
-  padding: 15px 25px;
-  display: flex;
-  align-items: center;
-  gap: 25px;
-}
+        section {
+            background: white;
+            padding: 35px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
 
-.nav-brand {
-  font-weight: bold;
-  font-size: 18px;
-  color: var(--text);
-  margin-right: auto;
-}
+        h2 {
+            color: #263746;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e6edf2;
+        }
 
-nav a {
-  font-size: 14px;
-  white-space: nowrap;
-}
+        .profile {
+            text-align: center;
+        }
 
-/* Main layout */
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            object-position: center 35%;
+            border-radius: 50%;
+            border: 4px solid #e6edf2;
+            margin: 0 auto 22px;
+            display: block;
+        }
 
-.layout {
-  max-width: 1250px;
-  margin: auto;
-  padding: 50px 25px;
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 55px;
-}
+        .profile p {
+            max-width: 720px;
+            margin: 0 auto 12px;
+        }
 
-aside {
-  position: sticky;
-  top: 90px;
-  align-self: start;
-}
+        .education-item,
+        .project-card {
+            margin-top: 15px;
+        }
 
-.avatar {
-  width: 125px;
-  height: 125px;
-  border-radius: 50%;
-  background: var(--accent-light);
-  color: var(--accent);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 42px;
-  font-weight: bold;
-  margin-bottom: 18px;
-}
+        .education-item h3,
+        .project-card h3 {
+            color: #344f63;
+            margin-bottom: 8px;
+        }
 
-aside h2 {
-  font-size: 22px;
-  margin: 0;
-}
+        .date {
+            color: #777;
+            font-size: 0.95rem;
+        }
 
-aside p {
-  font-size: 14px;
-  color: var(--muted);
-  margin: 7px 0;
-}
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
 
-/* Sections */
+        .skill {
+            background: #edf2f6;
+            color: #344f63;
+            padding: 9px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+        }
 
-main {
-  min-width: 0;
-}
+        .project-card {
+            background: #f8fafb;
+            border: 1px solid #e5ebef;
+            border-radius: 10px;
+            padding: 25px;
+        }
 
-section {
-  margin-bottom: 45px;
-  padding-bottom: 35px;
-  border-bottom: 1px solid var(--line);
-}
+        .project-card p {
+            margin-bottom: 14px;
+        }
 
-section:last-child {
-  border-bottom: none;
-}
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
 
-h1 {
-  font-size: 38px;
-  line-height: 1.3;
-  margin: 0 0 15px;
-}
+        .project-links a {
+            display: inline-block;
+            background: #344f63;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
 
-.section-title {
-  font-size: 14px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 20px;
-}
+        .project-links a:hover {
+            background: #52758d;
+        }
 
-.lead {
-  font-size: 19px;
-  color: var(--muted);
-  margin-bottom: 20px;
-}
+        footer {
+            background: #263746;
+            color: #dce4eb;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
 
-/* Interest tags */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.9rem;
+            }
 
-.interests {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 0;
-  list-style: none;
-}
+            nav a {
+                margin: 0 8px;
+                font-size: 0.9rem;
+            }
 
-.interests li {
-  background: var(--accent-light);
-  color: var(--accent);
-  padding: 6px 14px;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: bold;
-}
+            section {
+                padding: 24px 20px;
+            }
 
-/* Project card */
-
-.project-card {
-  width: 100%;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 30px;
-}
-
-.project-card h3 {
-  font-size: 25px;
-  margin: 0 0 15px;
-}
-
-.project-card p {
-  font-size: 16px;
-  margin: 0 0 17px;
-  line-height: 1.8;
-}
-
-/* Project tags */
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 22px;
-}
-
-.tags span {
-  background: #e8edf3;
-  color: #475569;
-  border-radius: 5px;
-  padding: 5px 11px;
-  font-size: 13px;
-}
-
-/* Project buttons */
-
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.project-links a {
-  background: var(--accent);
-  color: white;
-  padding: 11px 19px;
-  border-radius: 6px;
-  font-weight: bold;
-  font-size: 14px;
-  transition: opacity 0.2s;
-}
-
-.project-links a:hover {
-  opacity: 0.8;
-  text-decoration: none;
-}
-
-/* Skills */
-
-.skills {
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  gap: 12px;
-}
-
-.skills dt {
-  font-weight: bold;
-}
-
-.skills dd {
-  margin: 0;
-  color: var(--muted);
-}
-
-/* Education */
-
-.education-name {
-  font-size: 18px;
-  font-weight: bold;
-}
-
-.education-detail {
-  color: var(--muted);
-  margin-top: 5px;
-}
-
-/* Footer */
-
-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-  padding: 30px;
-  border-top: 1px solid var(--line);
-}
-
-/* Mobile responsive */
-
-@media (max-width: 760px) {
-
-  .layout {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    padding: 30px 18px;
-  }
-
-  aside {
-    position: static;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-
-  .avatar {
-    width: 85px;
-    height: 85px;
-    font-size: 29px;
-    margin: 0;
-  }
-
-  h1 {
-    font-size: 29px;
-  }
-
-  .project-card {
-    padding: 20px;
-  }
-
-  .project-card h3 {
-    font-size: 21px;
-  }
-
-  .skills {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-
-  .skills dd {
-    margin-bottom: 12px;
-  }
-
-  .nav-container {
-    gap: 15px;
-    padding: 12px;
-  }
-
-  .project-links {
-    flex-direction: column;
-  }
-
-  .project-links a {
-    text-align: center;
-  }
-}
-
-</style>
+            .profile-photo {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- Navigation -->
-
-<nav>
-  <div class="nav-container">
-
-    <a class="nav-brand" href="#top">
-      Chan Tsz Ying
-    </a>
-
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#education">Education</a>
-
-  </div>
-</nav>
-
-<!-- Main content -->
-
-<div class="layout" id="top">
-
-  <!-- Personal profile -->
-
-  <aside>
-
-    <div class="avatar">CY</div>
-
-    <div>
-
-      <h2>Chan Tsz Ying</h2>
-
-      <p>
-        BBA in Accounting and Finance
-        <br>
-        The University of Hong Kong
-        <br>
-        Expected Graduation: 2027
-      </p>
-
-      <p>Hong Kong</p>
-
-    </div>
-
-  </aside>
-
-  <main>
-
-    <!-- Introduction -->
-
-    <section>
-
-      <h1>Hi, I'm Chan Tsz Ying.</h1>
-
-      <p class="lead">
-        I am a BBA in Accounting and Finance student at
-        The University of Hong Kong, with an interest in
-        data analytics and its applications in accounting,
-        finance and corporate research.
-      </p>
-
-      <ul class="interests">
-
-        <li>Data Analytics</li>
-        <li>Accounting &amp; Finance</li>
-        <li>R</li>
-        <li>Microsoft Excel</li>
-
-      </ul>
-
-    </section>
-
-    <!-- Projects -->
-
-    <section id="projects">
-
-      <h2 class="section-title">Projects</h2>
-
-      <article class="project-card">
-
-        <h3>Board Commitments and Firm Performance</h3>
-
-        <div class="tags">
-
-          <span>R</span>
-          <span>Panel Data</span>
-          <span>Fixed Effects</span>
-          <span>Corporate Governance</span>
-          <span>Financial Analysis</span>
-
-        </div>
-
-        <p>
-          This research examined whether U.S. firms whose
-          directors serve on three or more boards perform
-          differently, comparing the busyness hypothesis
-          with the experience hypothesis.
-        </p>
-
-        <p>
-          The study used 25,946 firm-year observations
-          covering the period from 2003 to 2022.
-          The analysis was conducted using R and panel
-          data regression methods.
-        </p>
-
-        <p>
-          The dependent variables included return on
-          assets (ROA), absolute discretionary accruals,
-          Tobin's Q and 12-month cumulative abnormal
-          stock returns (CAR).
-        </p>
-
-        <p>
-          <strong>Methodology:</strong>
-          We conducted regression analyses with
-          industry and fiscal-year fixed effects,
-          together with relevant firm-level and
-          board-level control variables.
-        </p>
-
-        <p>
-          <strong>Main Findings:</strong>
-          The pooled regression results showed that
-          busy-director proportion was positively
-          associated with ROA and Tobin's Q, and
-          negatively associated with absolute
-          discretionary accruals. However, its
-          relationship with stock returns was not
-          statistically significant.
-        </p>
-
-        <p>
-          <strong>Conclusion:</strong>
-          The findings were mixed. While some pooled
-          results were more consistent with the
-          experience hypothesis, firm fixed-effects
-          estimates showed negative within-firm
-          associations for ROA and Tobin's Q.
-          The results indicate associations rather
-          than causal relationships.
-        </p>
-
-        <!-- Project links -->
-
-        <div class="project-links">
-
-          <a
-            href="https://iloveacct3112.github.io/busy-directors-firm-performance/"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            Live Research Report
-
-          </a>
-
-          <a
-            href="https://github.com/iloveacct3112/busy-directors-firm-performance"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            Code on GitHub
-
-          </a>
-
-        </div>
-
-      </article>
-
-    </section>
-
-    <!-- Skills -->
-
-    <section id="skills">
-
-      <h2 class="section-title">Skills</h2>
-
-      <dl class="skills">
-
-        <dt>Data &amp; Coding</dt>
-        <dd>R</dd>
-
-        <dt>Tools</dt>
-        <dd>Microsoft Excel</dd>
-
-      </dl>
-
-    </section>
-
-    <!-- Education -->
-
-    <section id="education">
-
-      <h2 class="section-title">Education</h2>
-
-      <div>
-
-        <div class="education-name">
-          The University of Hong Kong
-        </div>
-
-        <p class="education-detail">
-          BBA in Accounting and Finance
-          <br>
-          Expected Graduation: 2027
-        </p>
-
-      </div>
-
-    </section>
-
-  </main>
-
-</div>
-
-<!-- Footer -->
-
-<footer>
-  Personal Portfolio · Chan Tsz Ying
-  <br>
-  The University of Hong Kong
-</footer>
+    <header>
+        <h1>Chan Tsz Ying</h1>
+        <p>BBA in Accounting and Finance | The University of Hong Kong</p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+    </nav>
+
+    <main>
+
+        <section id="about" class="profile">
+            <h2>About Me</h2>
+
+            <img
+                src="profile.jpg"
+                alt="Profile photo of Chan Tsz Ying"
+                class="profile-photo"
+            >
+
+            <p>
+                Hello! My name is Chan Tsz Ying. I am currently pursuing
+                a Bachelor of Business Administration in Accounting and
+                Finance at The University of Hong Kong, with an expected
+                graduation year of 2027.
+            </p>
+
+            <p>
+                I am interested in data analytics and how data can be
+                applied to accounting, finance, and business research.
+                I enjoy developing my analytical and technical skills
+                through academic projects and practical applications.
+            </p>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+
+            <div class="education-item">
+                <h3>The University of Hong Kong</h3>
+                <p>
+                    Bachelor of Business Administration in Accounting
+                    and Finance
+                </p>
+                <p class="date">Expected Graduation: 2027</p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+
+            <p>Technical skills and tools I have worked with:</p>
+
+            <div class="skills-list">
+                <span class="skill">R Programming</span>
+                <span class="skill">Microsoft Excel</span>
+                <span class="skill">Data Analysis</span>
+                <span class="skill">Financial Research</span>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+
+            <div class="project-card">
+                <h3>
+                    Busy Directors and Firm Performance:
+                    Evidence from US Firms
+                </h3>
+
+                <p>
+                    This research project examines whether US firms with
+                    busy directors (directors serving on three or more
+                    boards) perform differently from other firms.
+                </p>
+
+                <p>
+                    The study uses 25,946 firm-year observations from
+                    2003 to 2022. Using R, I conducted fixed-effects
+                    regression analyses to examine firm performance
+                    measures including ROA, accruals, Tobin's Q, and
+                    stock returns.
+                </p>
+
+                <p>
+                    The findings show mixed results across different
+                    performance measures, highlighting the complexity
+                    of the relationship between director busyness
+                    and firm performance.
+                </p>
+
+                <div class="project-links">
+                    <a
+                        href="https://iloveacct3112.github.io/busy-directors-firm-performance/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View Research Report
+                    </a>
+
+                    <a
+                        href="https://github.com/iloveacct3112/busy-directors-firm-performance"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View GitHub Repository
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Chan Tsz Ying. All Rights Reserved.</p>
+        <p>Personal Portfolio Website</p>
+    </footer>
 
 </body>
 </html>
