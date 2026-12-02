@@ -1,9 +1,9 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <meta name="description" content="Portfolio of Chan Tsz Ying, BBA Accounting and Finance student at The University of Hong Kong.">
 
@@ -11,7 +11,7 @@
 
 <style>
 :root {
-  --bg: #ffffff;
+  --bg: #fff;
   --panel: #f6f8fa;
   --text: #1f2328;
   --muted: #59636e;
@@ -71,7 +71,7 @@ nav .wrap {
   align-items: center;
   overflow-x: auto;
   padding: 12px 20px;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
 }
 
@@ -90,9 +90,9 @@ nav a {
 /* Main layout */
 
 .layout {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 40px 24px;
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 48px;
@@ -133,7 +133,6 @@ aside p {
 
 main {
   min-width: 0;
-  width: 100%;
 }
 
 main section {
@@ -163,7 +162,7 @@ h3.sec {
 .lead {
   font-size: 18px;
   color: var(--muted);
-  margin: 0 0 16px;
+  margin: 0 0 18px;
 }
 
 /* Interest tags */
@@ -192,28 +191,29 @@ h3.sec {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   width: 100%;
-  gap: 16px;
+  gap: 20px;
 }
 
 .card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
   width: 100%;
   min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
 }
 
 .card h4 {
-  margin: 0 0 10px;
-  font-size: 21px;
+  margin: 0 0 16px;
+  font-size: 24px;
 }
 
 .card p {
-  margin: 0 0 14px;
-  font-size: 15px;
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.75;
 }
 
 /* Project tags */
@@ -222,14 +222,14 @@ h3.sec {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0 0 16px;
+  margin: 0 0 22px;
 }
 
 .tags span {
   background: var(--tag);
-  border-radius: 4px;
-  padding: 3px 10px;
-  font-size: 13px;
+  border-radius: 5px;
+  padding: 5px 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -246,10 +246,10 @@ h3.sec {
   display: inline-block;
   background: var(--accent);
   color: white;
-  padding: 10px 18px;
-  border-radius: 6px;
+  padding: 12px 20px;
+  border-radius: 7px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   transition: opacity 0.2s ease;
 }
 
@@ -281,14 +281,13 @@ footer {
   text-align: center;
   color: var(--muted);
   font-size: 13px;
-  padding: 24px 16px;
+  padding: 28px 16px;
   border-top: 1px solid var(--line);
 }
 
 /* Mobile layout */
 
 @media (max-width: 760px) {
-
   .layout {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -315,7 +314,11 @@ footer {
   }
 
   .card {
-    padding: 18px;
+    padding: 20px;
+  }
+
+  .card h4 {
+    font-size: 21px;
   }
 
   .skills {
@@ -326,6 +329,13 @@ footer {
     margin-bottom: 8px;
   }
 
+  .project-links {
+    flex-direction: column;
+  }
+
+  .project-links a {
+    text-align: center;
+  }
 }
 </style>
 </head>
@@ -336,13 +346,10 @@ footer {
 
 <nav>
   <div class="wrap">
-
     <a class="brand" href="#top">Chan Tsz Ying</a>
-
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
     <a href="#education">Education</a>
-
   </div>
 </nav>
 
@@ -431,12 +438,25 @@ footer {
 
           <div class="project-links">
 
+            <!-- Opens the PDF hosted alongside index.html -->
+
             <a
-              href="https://raw.githubusercontent.com/iloveacct3112/busy-directors-firm-performance/main/Research_Poster.pdf"
+              href="./Research_Poster.pdf"
               target="_blank"
               rel="noopener noreferrer">
               Research Poster (PDF)
             </a>
+
+            <!-- Opens the R Markdown source file -->
+
+            <a
+              href="https://github.com/iloveacct3112/busy-directors-firm-performance/blob/main/Board_Commitments_Firm_Performance.Rmd"
+              target="_blank"
+              rel="noopener noreferrer">
+              R Markdown Source
+            </a>
+
+            <!-- Opens the GitHub repository -->
 
             <a
               href="https://github.com/iloveacct3112/busy-directors-firm-performance"
