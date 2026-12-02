@@ -1,9 +1,9 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta name="description" content="Portfolio of Chan Tsz Ying, BBA Accounting and Finance student at The University of Hong Kong.">
 
@@ -11,39 +11,29 @@
 
 <style>
 :root {
-  --bg: #fff;
+  --bg: #ffffff;
   --panel: #f6f8fa;
-  --text: #1f2328;
-  --muted: #59636e;
-  --line: #d8dee4;
-  --accent: #1f4e79;
-  --accent-soft: #e8f0f8;
-  --tag: #eef1f4;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d1117;
-    --panel: #161b22;
-    --text: #e6edf3;
-    --muted: #9198a1;
-    --line: #30363d;
-    --accent: #79b8ff;
-    --accent-soft: #1b2a3a;
-    --tag: #21262d;
-  }
+  --text: #1f2937;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --accent: #234f78;
+  --accent-light: #e8f0f8;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.6 -apple-system, BlinkMacSystemFont,
-  "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
 }
 
 a {
@@ -60,73 +50,72 @@ a:hover {
 nav {
   position: sticky;
   top: 0;
-  background: var(--bg);
+  z-index: 10;
+  background: white;
   border-bottom: 1px solid var(--line);
-  z-index: 5;
 }
 
-nav .wrap {
+.nav-container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 15px 25px;
   display: flex;
-  gap: 20px;
   align-items: center;
-  overflow-x: auto;
-  padding: 12px 20px;
-  max-width: 1400px;
-  margin: 0 auto;
+  gap: 25px;
 }
 
-nav .brand {
-  font-weight: 700;
+.nav-brand {
+  font-weight: bold;
+  font-size: 18px;
   color: var(--text);
-  white-space: nowrap;
   margin-right: auto;
 }
 
 nav a {
+  font-size: 14px;
   white-space: nowrap;
-  font-size: 15px;
 }
 
 /* Main layout */
 
 .layout {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 40px 24px;
+  max-width: 1250px;
+  margin: auto;
+  padding: 50px 25px;
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
-  gap: 48px;
+  gap: 55px;
 }
 
 aside {
   position: sticky;
-  top: 76px;
+  top: 90px;
   align-self: start;
 }
 
 .avatar {
-  width: 120px;
-  height: 120px;
+  width: 125px;
+  height: 125px;
   border-radius: 50%;
-  background: var(--accent-soft);
+  background: var(--accent-light);
   color: var(--accent);
   display: flex;
-  align-items: center;
   justify-content: center;
-  font-size: 40px;
-  font-weight: 700;
-  margin-bottom: 14px;
+  align-items: center;
+  font-size: 42px;
+  font-weight: bold;
+  margin-bottom: 18px;
 }
 
 aside h2 {
-  margin: 0;
   font-size: 22px;
+  margin: 0;
 }
 
 aside p {
-  margin: 6px 0;
-  color: var(--muted);
   font-size: 14px;
+  color: var(--muted);
+  margin: 7px 0;
 }
 
 /* Sections */
@@ -135,85 +124,74 @@ main {
   min-width: 0;
 }
 
-main section {
-  padding-bottom: 32px;
-  margin-bottom: 32px;
+section {
+  margin-bottom: 45px;
+  padding-bottom: 35px;
   border-bottom: 1px solid var(--line);
 }
 
-main section:last-child {
-  border-bottom: 0;
+section:last-child {
+  border-bottom: none;
 }
 
 h1 {
-  font-size: 34px;
-  line-height: 1.2;
-  margin: 0 0 10px;
+  font-size: 38px;
+  line-height: 1.3;
+  margin: 0 0 15px;
 }
 
-h3.sec {
-  font-size: 13px;
-  letter-spacing: .08em;
+.section-title {
+  font-size: 14px;
+  letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0 0 18px;
+  margin-bottom: 20px;
 }
 
 .lead {
-  font-size: 18px;
+  font-size: 19px;
   color: var(--muted);
-  margin: 0 0 18px;
+  margin-bottom: 20px;
 }
 
 /* Interest tags */
 
-.targets {
+.interests {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 20px;
+  gap: 10px;
   padding: 0;
   list-style: none;
 }
 
-.targets li {
-  background: var(--accent-soft);
+.interests li {
+  background: var(--accent-light);
   color: var(--accent);
-  padding: 4px 12px;
-  border-radius: 999px;
+  padding: 6px 14px;
+  border-radius: 30px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: bold;
 }
 
-/* Project cards */
+/* Project card */
 
-.cards {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+.project-card {
   width: 100%;
-  gap: 20px;
-}
-
-.card {
-  width: 100%;
-  min-width: 0;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
+  padding: 30px;
 }
 
-.card h4 {
-  margin: 0 0 16px;
-  font-size: 24px;
+.project-card h3 {
+  font-size: 25px;
+  margin: 0 0 15px;
 }
 
-.card p {
-  margin: 0 0 16px;
+.project-card p {
   font-size: 16px;
-  line-height: 1.75;
+  margin: 0 0 17px;
+  line-height: 1.8;
 }
 
 /* Project tags */
@@ -222,39 +200,38 @@ h3.sec {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0 0 22px;
+  margin-bottom: 22px;
 }
 
 .tags span {
-  background: var(--tag);
+  background: #e8edf3;
+  color: #475569;
   border-radius: 5px;
-  padding: 5px 12px;
-  font-size: 14px;
-  color: var(--muted);
+  padding: 5px 11px;
+  font-size: 13px;
 }
 
-/* Project links */
+/* Project buttons */
 
 .project-links {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 25px;
 }
 
 .project-links a {
-  display: inline-block;
   background: var(--accent);
   color: white;
-  padding: 12px 20px;
-  border-radius: 7px;
-  font-weight: 600;
-  font-size: 15px;
-  transition: opacity 0.2s ease;
+  padding: 11px 19px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: opacity 0.2s;
 }
 
 .project-links a:hover {
-  opacity: 0.85;
+  opacity: 0.8;
   text-decoration: none;
 }
 
@@ -262,17 +239,29 @@ h3.sec {
 
 .skills {
   display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 8px 16px;
-  margin: 0;
+  grid-template-columns: 150px 1fr;
+  gap: 12px;
 }
 
 .skills dt {
-  font-weight: 600;
+  font-weight: bold;
 }
 
 .skills dd {
   margin: 0;
+  color: var(--muted);
+}
+
+/* Education */
+
+.education-name {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.education-detail {
+  color: var(--muted);
+  margin-top: 5px;
 }
 
 /* Footer */
@@ -281,52 +270,59 @@ footer {
   text-align: center;
   color: var(--muted);
   font-size: 13px;
-  padding: 28px 16px;
+  padding: 30px;
   border-top: 1px solid var(--line);
 }
 
-/* Mobile layout */
+/* Mobile responsive */
 
 @media (max-width: 760px) {
+
   .layout {
     grid-template-columns: 1fr;
-    gap: 28px;
-    padding: 24px 16px;
+    gap: 30px;
+    padding: 30px 18px;
   }
 
   aside {
     position: static;
     display: flex;
-    gap: 16px;
     align-items: center;
+    gap: 18px;
     flex-wrap: wrap;
   }
 
   .avatar {
-    width: 80px;
-    height: 80px;
-    font-size: 28px;
+    width: 85px;
+    height: 85px;
+    font-size: 29px;
     margin: 0;
   }
 
   h1 {
-    font-size: 28px;
+    font-size: 29px;
   }
 
-  .card {
+  .project-card {
     padding: 20px;
   }
 
-  .card h4 {
+  .project-card h3 {
     font-size: 21px;
   }
 
   .skills {
     grid-template-columns: 1fr;
+    gap: 4px;
   }
 
   .skills dd {
-    margin-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  .nav-container {
+    gap: 15px;
+    padding: 12px;
   }
 
   .project-links {
@@ -337,6 +333,7 @@ footer {
     text-align: center;
   }
 }
+
 </style>
 </head>
 
@@ -345,33 +342,43 @@ footer {
 <!-- Navigation -->
 
 <nav>
-  <div class="wrap">
-    <a class="brand" href="#top">Chan Tsz Ying</a>
+  <div class="nav-container">
+
+    <a class="nav-brand" href="#top">
+      Chan Tsz Ying
+    </a>
+
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
     <a href="#education">Education</a>
+
   </div>
 </nav>
 
-<!-- Main layout -->
+<!-- Main content -->
 
 <div class="layout" id="top">
 
-  <!-- Profile -->
+  <!-- Personal profile -->
 
   <aside>
 
-    <div class="avatar" aria-hidden="true">CY</div>
+    <div class="avatar">CY</div>
 
     <div>
+
       <h2>Chan Tsz Ying</h2>
 
       <p>
-        BBA in Accounting and Finance<br>
-        The University of Hong Kong, 2027
+        BBA in Accounting and Finance
+        <br>
+        The University of Hong Kong
+        <br>
+        Expected Graduation: 2027
       </p>
 
       <p>Hong Kong</p>
+
     </div>
 
   </aside>
@@ -385,14 +392,19 @@ footer {
       <h1>Hi, I'm Chan Tsz Ying.</h1>
 
       <p class="lead">
-        I am a BBA in Accounting and Finance student at The University of Hong Kong, with an interest in using data analytics to explore financial and corporate questions.
+        I am a BBA in Accounting and Finance student at
+        The University of Hong Kong, with an interest in
+        data analytics and its applications in accounting,
+        finance and corporate research.
       </p>
 
-      <ul class="targets">
+      <ul class="interests">
+
         <li>Data Analytics</li>
         <li>Accounting &amp; Finance</li>
         <li>R</li>
-        <li>Excel</li>
+        <li>Microsoft Excel</li>
+
       </ul>
 
     </section>
@@ -401,75 +413,98 @@ footer {
 
     <section id="projects">
 
-      <h3 class="sec">Projects</h3>
+      <h2 class="section-title">Projects</h2>
 
-      <div class="cards">
+      <article class="project-card">
 
-        <article class="card">
+        <h3>Board Commitments and Firm Performance</h3>
 
-          <h4>Board Commitments and Firm Performance</h4>
+        <div class="tags">
 
-          <div class="tags">
-            <span>R</span>
-            <span>Panel data</span>
-            <span>Fixed effects</span>
-            <span>Corporate governance</span>
-          </div>
+          <span>R</span>
+          <span>Panel Data</span>
+          <span>Fixed Effects</span>
+          <span>Corporate Governance</span>
+          <span>Financial Analysis</span>
 
-          <p>
-            Examined whether U.S. firms whose directors serve on at least three boards perform differently, comparing the busyness hypothesis with the experience hypothesis. The sample covers 25,946 firm-years from 2,722 firms between 2003 and 2022, including 580 financial-firm observations.
-          </p>
+        </div>
 
-          <p>
-            Used R to estimate regressions with industry and fiscal-year fixed effects and controls for firm size, leverage, board size and board independence. Outcomes included return on assets (ROA), absolute discretionary accruals, Tobin's Q and 12-month cumulative abnormal returns (CAR).
-          </p>
+        <p>
+          This research examined whether U.S. firms whose
+          directors serve on three or more boards perform
+          differently, comparing the busyness hypothesis
+          with the experience hypothesis.
+        </p>
 
-          <p>
-            <strong>Main pooled findings:</strong>
-            Busy-director proportion was positively associated with ROA (0.0171, p &lt; 0.001) and Tobin's Q (0.2106, p &lt; 0.001), and negatively associated with absolute discretionary accruals (-0.0138, p = 0.002). The association with 12-month CAR was not statistically significant (0.025, p = 0.189).
-          </p>
+        <p>
+          The study used 25,946 firm-year observations
+          covering the period from 2003 to 2022.
+          The analysis was conducted using R and panel
+          data regression methods.
+        </p>
 
-          <p>
-            <strong>Interpretation:</strong>
-            Pooled results were more consistent with the experience hypothesis, but firm fixed-effects estimates showed negative within-firm associations for ROA and Tobin's Q. The findings are associations, not evidence of causation.
-          </p>
+        <p>
+          The dependent variables included return on
+          assets (ROA), absolute discretionary accruals,
+          Tobin's Q and 12-month cumulative abnormal
+          stock returns (CAR).
+        </p>
 
-          <!-- Project links -->
+        <p>
+          <strong>Methodology:</strong>
+          We conducted regression analyses with
+          industry and fiscal-year fixed effects,
+          together with relevant firm-level and
+          board-level control variables.
+        </p>
 
-          <div class="project-links">
+        <p>
+          <strong>Main Findings:</strong>
+          The pooled regression results showed that
+          busy-director proportion was positively
+          associated with ROA and Tobin's Q, and
+          negatively associated with absolute
+          discretionary accruals. However, its
+          relationship with stock returns was not
+          statistically significant.
+        </p>
 
-            <!-- Opens the PDF hosted alongside index.html -->
+        <p>
+          <strong>Conclusion:</strong>
+          The findings were mixed. While some pooled
+          results were more consistent with the
+          experience hypothesis, firm fixed-effects
+          estimates showed negative within-firm
+          associations for ROA and Tobin's Q.
+          The results indicate associations rather
+          than causal relationships.
+        </p>
 
-            <a
-              href="./Research_Poster.pdf"
-              target="_blank"
-              rel="noopener noreferrer">
-              Research Poster (PDF)
-            </a>
+        <!-- Project links -->
 
-            <!-- Opens the R Markdown source file -->
+        <div class="project-links">
 
-            <a
-              href="https://github.com/iloveacct3112/busy-directors-firm-performance/blob/main/Board_Commitments_Firm_Performance.Rmd"
-              target="_blank"
-              rel="noopener noreferrer">
-              R Markdown Source
-            </a>
+          <a
+            href="https://iloveacct3112.github.io/busy-directors-firm-performance/"
+            target="_blank"
+            rel="noopener noreferrer">
 
-            <!-- Opens the GitHub repository -->
+            Live Research Report
 
-            <a
-              href="https://github.com/iloveacct3112/busy-directors-firm-performance"
-              target="_blank"
-              rel="noopener noreferrer">
-              Code on GitHub
-            </a>
+          </a>
 
-          </div>
+          <a
+            href="https://github.com/iloveacct3112/busy-directors-firm-performance"
+            target="_blank"
+            rel="noopener noreferrer">
 
-        </article>
+            Code on GitHub
 
-      </div>
+          </a>
+
+        </div>
+
+      </article>
 
     </section>
 
@@ -477,11 +512,11 @@ footer {
 
     <section id="skills">
 
-      <h3 class="sec">Skills</h3>
+      <h2 class="section-title">Skills</h2>
 
       <dl class="skills">
 
-        <dt>Data &amp; coding</dt>
+        <dt>Data &amp; Coding</dt>
         <dd>R</dd>
 
         <dt>Tools</dt>
@@ -495,14 +530,18 @@ footer {
 
     <section id="education">
 
-      <h3 class="sec">Education</h3>
+      <h2 class="section-title">Education</h2>
 
       <div>
 
-        <strong>The University of Hong Kong</strong>
+        <div class="education-name">
+          The University of Hong Kong
+        </div>
 
-        <p style="margin:4px 0 0;color:var(--muted)">
-          BBA in Accounting and Finance · Expected graduation 2027
+        <p class="education-detail">
+          BBA in Accounting and Finance
+          <br>
+          Expected Graduation: 2027
         </p>
 
       </div>
@@ -516,7 +555,9 @@ footer {
 <!-- Footer -->
 
 <footer>
-  Personal portfolio · Chan Tsz Ying
+  Personal Portfolio · Chan Tsz Ying
+  <br>
+  The University of Hong Kong
 </footer>
 
 </body>
